@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1>Admin Dashboard 🛠️</h1>
+<p class="subtitle">Overview of your application</p>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <span class="stat-value">{{ total_users }}</span>
+    <span class="stat-label">Total Users</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">{{ total_admins }}</span>
+    <span class="stat-label">Admins</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">{{ active_users }}</span>
+    <span class="stat-label">Active Accounts</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Quick Actions</h2>
+  <a href="{{ url_for('admin_users') }}" class="btn btn-primary">Manage Users</a>
+</div>
+
+<div class="card">
+  <h2>REST API</h2>
+  <p>Admins can manage users programmatically via the REST API:</p>
+  <ul>
+    <li><code>GET /api/users</code> — list all users</li>
+    <li><code>POST /api/users</code> — create a user</li>
+    <li><code>PUT /api/users/&lt;id&gt;</code> — update a user</li>
+    <li><code>DELETE /api/users/&lt;id&gt;</code> — delete a user</li>
+  </ul>
+  <p>All endpoints require an <code>Authorization: Bearer &lt;token&gt;</code> header from <code>POST /api/login</code>.</p>
+</div>
+{% endblock %}

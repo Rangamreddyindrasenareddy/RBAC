@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ user.username }} 👋</h1>
+<p class="subtitle">This is your personal dashboard.</p>
+
+<div class="card">
+  <h2>Your Account</h2>
+  <table class="info-table">
+    <tr><th>Username</th><td>{{ user.username }}</td></tr>
+    <tr><th>Email</th><td>{{ user.email }}</td></tr>
+    <tr><th>Role</th><td><span class="badge badge-{{ user.role }}">{{ user.role }}</span></td></tr>
+    <tr><th>Member since</th><td>{{ user.created_at.strftime('%B %d, %Y') if user.created_at else 'N/A' }}</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Using the REST API</h2>
+  <p>You can also access your data programmatically. First get a token:</p>
+  <pre><code>POST /api/login
+{"username": "{{ user.username }}", "password": "your-password"}</code></pre>
+  <p>Then call the API with it:</p>
+  <pre><code>GET /api/profile
+Authorization: Bearer &lt;token&gt;</code></pre>
+</div>
+{% endblock %}

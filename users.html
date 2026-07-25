@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<h1>Manage Users</h1>
+<p class="subtitle">{{ users|length }} user(s) registered</p>
+
+<div class="card">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Joined</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}{% if u.id == current_user.id %} <span class="you-tag">(you)</span>{% endif %}</td>
+        <td>{{ u.email }}</td>
+        <td><span class="badge badge-{{ u.role }}">{{ u.role }}</span></td>
+        <td>
+          {% if u.is_active_account %}
+            <span class="status-dot status-active"></span> Active
+          {% else %}
+            <span class="status-dot status-inactive"></span> Disabled
+          {% endif %}
+        </td>
+        <td>{{ u.created_at.strftime('%b %d, %Y') if u.created_at else 'N/A' }}</td>
+        <td class="actions">
+          <a href="{{ url_for('edit_user', user_id=u.id) }}" class="btn btn-small btn-secondary">Edit</a>
+          {% if u.id != current_user.id %}
+          <form method="POST" action="{{ url_for('delete_user', user_id=u.id) }}" class="inline-form"
+                onsubmit="return confirm('Delete user {{ u.username }}? This cannot be undone.');">
+            <button type="submit" class="btn btn-small btn-danger">Delete</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
